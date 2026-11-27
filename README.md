@@ -125,11 +125,15 @@ Update to get new or changed skills:
 
 | Command | What it does |
 | --- | --- |
-| `/dev-tools:review-until-clean` | Reviews the current uncommitted change with the read-only `diff-reviewer` subagent, fixes Critical and High findings, and re-reviews until PASS or five reviews. Progress and reports are in Thai. |
+| `/dev-tools:review-until-clean [target]` | Reviews a change with the read-only `diff-reviewer` subagent, fixes Critical and High findings, and re-reviews until PASS or five reviews. The target is the current uncommitted change (no argument), a commit or range (`abc123`, `main..HEAD`), a GitLab MR (`!123` or URL), or a GitHub PR (`#123` or URL). Progress and reports are in Thai. |
 
 `review-until-clean` notes:
 
-- Run it from the repository you will commit from, with the change still uncommitted.
+- Run it from the repository you will commit from.
+- For a commit, range, MR or PR, it fixes findings only when that commit or the MR/PR source branch
+  is checked out at its head with a clean working tree; otherwise it reviews once without changing
+  code. Fixes are left uncommitted; commit and push them yourself.
+- MR targets need `glab` and PR targets need `gh`, logged in for the repository's remote.
 - The skill only runs when typed; Claude never starts it on its own.
 - The subagent uses the `opus` alias (latest Opus available to the account) at high effort, so the
   account must have Opus access. Set `ANTHROPIC_DEFAULT_OPUS_MODEL` to pin a specific version.
